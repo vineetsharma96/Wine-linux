@@ -21,17 +21,21 @@ dependencies = [
 name = "androidpc-android-bridge"
 version = "0.1.0"
 dependencies = [
+ "androidpc-box64",
  "androidpc-configuration",
  "androidpc-core",
+ "androidpc-dependency-manager",
  "androidpc-display",
  "androidpc-downloader",
  "androidpc-filesystem",
+ "androidpc-graphics-backend",
  "androidpc-linux-runtime",
  "androidpc-logging",
  "androidpc-process",
  "androidpc-runtime-api",
  "androidpc-terminal",
  "androidpc-vm",
+ "androidpc-windows-apps",
  "androidpc-wine",
  "flate2",
  "jni",
@@ -52,6 +56,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "androidpc-box64"
+version = "0.1.0"
+dependencies = [
+ "androidpc-configuration",
+ "androidpc-linux-runtime",
+ "androidpc-logging",
+ "androidpc-runtime-api",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
 name = "androidpc-configuration"
 version = "0.1.0"
 dependencies = [
@@ -66,10 +84,13 @@ name = "androidpc-core"
 version = "0.1.0"
 dependencies = [
  "androidpc-audio",
+ "androidpc-box64",
  "androidpc-configuration",
+ "androidpc-dependency-manager",
  "androidpc-display",
  "androidpc-downloader",
  "androidpc-filesystem",
+ "androidpc-graphics-backend",
  "androidpc-linux-runtime",
  "androidpc-logging",
  "androidpc-networking",
@@ -78,8 +99,20 @@ dependencies = [
  "androidpc-security",
  "androidpc-terminal",
  "androidpc-vm",
+ "androidpc-windows-apps",
  "androidpc-wine",
  "libc",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "androidpc-dependency-manager"
+version = "0.1.0"
+dependencies = [
+ "androidpc-security",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -126,6 +159,19 @@ dependencies = [
  "lzma-rs",
  "serde",
  "tar",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "androidpc-graphics-backend"
+version = "0.1.0"
+dependencies = [
+ "androidpc-display",
+ "androidpc-runtime-api",
+ "androidpc-security",
+ "serde",
+ "serde_json",
  "thiserror 2.0.21",
  "tracing",
 ]
@@ -212,6 +258,22 @@ version = "0.1.0"
 dependencies = [
  "androidpc-process",
  "androidpc-runtime-api",
+ "androidpc-security",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror 2.0.21",
+ "tracing",
+]
+
+[[package]]
+name = "androidpc-windows-apps"
+version = "0.1.0"
+dependencies = [
+ "androidpc-configuration",
+ "androidpc-graphics-backend",
+ "androidpc-security",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
@@ -223,12 +285,16 @@ name = "androidpc-wine"
 version = "0.1.0"
 dependencies = [
  "androidpc-configuration",
+ "androidpc-graphics-backend",
  "androidpc-linux-runtime",
  "androidpc-logging",
  "androidpc-process",
  "androidpc-runtime-api",
+ "androidpc-security",
+ "flate2",
  "serde",
  "serde_json",
+ "tar",
  "thiserror 2.0.21",
  "tracing",
 ]
@@ -688,9 +754,9 @@ dependencies = [
 
 [[package]]
 name = "sha2"
-version = "0.11.1"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
  "cpufeatures",
